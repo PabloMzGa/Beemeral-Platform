@@ -1,0 +1,41 @@
+.feed-card{
+    display: grid;
+    grid-template-columns: 1fr auto; /* 2 columns, second one with width of content fit */
+    background-color: white;
+    border-radius: 6px;
+    border: 1px solid #CACACA;
+    font-family: Rubik;
+}
+
+.feed-card h1{
+    color: #C9D1D9;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.feed-card p{
+    color: #000;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+.feed-card a {
+    margin-top: 20px;
+    color: #58A6FF;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.feed-card img{
+    height: 110px;
+    align-self: end;
+    margin-right: 40px;
+}
+
+.feed-cart-text-container{
+    padding: 17px
+}

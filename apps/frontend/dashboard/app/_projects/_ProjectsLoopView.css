@@ -1,0 +1,10 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+    grid-gap: 23px; /* Adjust this to change the gap between elements */
+    justify-content: center;
+    align-items: flex-start; /* Change to flex-start to align to the top */
+    margin: 0 20%;
+    
+  }

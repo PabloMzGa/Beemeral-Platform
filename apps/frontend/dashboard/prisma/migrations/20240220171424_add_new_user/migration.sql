@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "users" ADD COLUMN     "is_new_user" BOOLEAN NOT NULL DEFAULT true;

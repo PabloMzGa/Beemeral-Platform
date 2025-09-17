@@ -1,0 +1,45 @@
+.main-files-loop-container {
+  /*display: grid;*/
+  /* grid-template-columns: 1fr 1fr;*/
+  display: flex;
+  place-items: center;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 95vh;
+  overflow: hidden;
+  
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+  grid-gap: 23px;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0 20%;
+}
+
+.flex-container {
+  gap: 10px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  /* allows items to wrap onto the next line */
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 1838px;
+  min-width: 60vw;
+  padding-left: 20px;
+}
+
+._filesLoopsView::-webkit-scrollbar {
+  display: none;
+}
+
+._filesLoopsView {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}

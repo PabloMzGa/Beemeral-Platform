@@ -1,0 +1,119 @@
+p{
+  margin: 0;
+}
+
+
+.main-project-container {
+  font-family: Rubik;
+  padding: 10px;
+  height: 95%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px; /* no space between rows */
+  background-color: #ebebeb;
+}
+
+
+.project-navbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 5px 50px;
+  padding-bottom: 0px;
+}
+
+.project-navbar-buttons-container {
+  display: flex;
+  justify-self: center;
+  gap: 20px;
+}
+
+.project-navbar-button-active {
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid #00b282;
+  width: fit-content;
+  height: fit-content;
+  align-self: last flex-end;
+  padding: 0 5px;
+  height: 55px;
+  font-family: Rubik;
+  font-size: medium;
+  font-weight: 700;
+
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-navbar-button-inactive {
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  width: fit-content;
+  height: fit-content;
+  align-self: last flex-end;
+  padding: 0 5px;
+  height: 55px;
+  font-family: Rubik;
+  font-size: medium;
+  font-weight: 700;
+
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-navbar-chip {
+  background-color: rgba(110, 118, 129, 0.4);
+  border-radius: 20px;
+  padding: 5px 15px;
+}
+
+.project-info-container {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  gap: 7px;
+}
+
+.project-info-container-description {
+  height: 300px;
+  padding: 30px 50px;
+}
+
+.info-container {
+  color: #b1b1b1;
+  font-family: Rubik;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+
+  padding: 20px;
+}
+
+.white-background {
+  background-color: white;
+}
+
+.last-upload-title{
+  font-weight: bold;
+  font-size: 20px;
+  padding: 20px 10%
+}
+
+.last-files-uploaded-container {
+  gap: 35px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; /* allows items to wrap onto the next line */
+  justify-content: flex-start;
+  padding: 0 10%;
+}
+
+.main-container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 30px;
+}

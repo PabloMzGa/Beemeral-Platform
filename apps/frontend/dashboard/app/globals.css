@@ -1,0 +1,435 @@
+/*@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500&family=Rubik:wght@400&display=swap");*/
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/font/Rubik-VariableFont_wght.ttf);
+}
+
+
+body {
+  margin: 0;
+  font-family: Rubik;
+  overflow: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: Rubik;
+  pointer-events: all;
+}
+
+input {
+  pointer-events: all;
+}
+
+p {
+  font-family: Rubik;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+.dashboard {
+  color: white;
+}
+
+.loginFormContainer {
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  margin-top: 100px;
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10%;
+  gap: 15px;
+  width: 100%;
+}
+
+.loginLayout {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: [left] 30% [right] 70%;
+  height: 100vh;
+}
+
+.formLabel {
+  color: white;
+  font-weight: 500;
+}
+
+.formTextInput {
+  background-color: #0d1117;
+  color: white;
+  height: 3rem;
+  border-radius: 4px;
+  border: 1px solid #21262d;
+  box-shadow: 0px 3px 6px 0px #010409;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+}
+
+.formSubmitButton {
+  color: white;
+  border-radius: 6px;
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  background: #238636;
+  font-size: 1rem;
+  font-weight: 500;
+  width: fit-content;
+  padding: 7px 40px;
+}
+
+.forgotPasswordButton {
+  background-color: transparent;
+  border: none;
+  color: #c9d1d9;
+  text-align: right;
+  font-family: Rubik;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  /* 166.667% */
+}
+
+.textButton {
+  border: none;
+  background-color: transparent;
+  color: white;
+}
+
+.loginBackgorundImage {
+  max-width: 80%;
+  width: 100%;
+  height: auto;
+}
+
+.beemeralLogoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  position: absolute;
+  margin-left: 3%;
+  margin-top: 2%;
+}
+
+.beemeralLogoImage {
+  width: 40px;
+  height: auto;
+}
+
+.beemeralLogoText {
+  color: white;
+  font-family: Rubik;
+  font-size: 25px;
+  font-weight: 650;
+  position: relative;
+}
+
+.NavBar {
+  background-color: white;
+  padding: 12px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.NavBar-Profile-Button {
+  color: #8d8d8d;
+  font-family: Rubik;
+  font-size: 19px;
+  background-color: transparent;
+  border: none;
+}
+
+.NavBar-Profile-Button:hover {
+  color: #1e3050;
+}
+
+.NavBar-SearchBar-Container {
+  padding: 12px 15px;
+  border-radius: 22px;
+  background: #f2f5f8;
+  width: 28%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.NavBar-SearchBar-Container input {
+  border: none;
+  background-color: transparent;
+  width: 100%;
+  font-family: Rubik;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.NavColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 120px;
+  /*min-width: 313px;*/
+}
+
+.NavColumn-Top {
+  border-right: 1px solid #eef1f4;
+  padding: 30px 0;
+  display: grid;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.NavColumn-Middle {
+  display: grid;
+  flex-direction: column;
+  padding-right: 20px;
+  gap: 5px;
+}
+
+.NavColumn-Bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 40px;
+}
+
+.NavColumn-Bottom p {
+  color: #a9a9a9;
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.NavColumn-Empty-Bar {
+  background-color: #f2f5f8;
+  width: 9vw;
+  height: 5px;
+  border-radius: 5px;
+}
+
+.NavColumn-Full-Bar {
+  background-color: #0ba25e;
+  height: 5px;
+  border-radius: 5px;
+}
+
+.NavColumn-Navigation-Button {
+  width: 100%;
+  display: grid;
+  padding-left: 40px;
+  grid-template-columns: 0.3fr 2fr;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background-color: transparent;
+  font-family: Rubik;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.NavColumn-Navigation-Button p {
+  align-self: center;
+  justify-self: flex-start;
+}
+
+.NavColumn-Navigation-Button-Selected {
+  background-color: black;
+  padding: 8px 0px;
+  border-radius: 0 25px 25px 0;
+}
+
+.NavColumn-Navigation-Button-Unselected {
+  padding: 8px 0px;
+  color: #1e3050;
+}
+
+.NavColumn-Logo-Container {
+  color: black;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  margin-left: 40px;
+}
+
+.NavColumn-New-Button {
+  color: black;
+  background-color: #d9d9d9;
+  display: flex;
+  gap: 10px;
+  border: none;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-family: Rubik;
+  font-size: 16px;
+  font-weight: 500;
+  max-width: 60%;
+  justify-self: center;
+}
+
+.NavColumn-New-Button-Drop-Down {
+  background-color: #222327;
+  position: relative;
+  color: white;
+  border-radius: 5px;
+  display: grid;
+  padding: 10px 0;
+  border: none;
+  min-width: 75%;
+  justify-self: center;
+}
+
+.NavColumn-New-Button-Drop-Down::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  /* Adjust this value to move the triangle up or down */
+  left: 50%;
+  /* Center the triangle */
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  /* Adjust this value to change the size of the triangle */
+  border-right: 10px solid transparent;
+  /* Adjust this value to change the size of the triangle */
+  border-bottom: 10px solid #222327;
+  /* Adjust this value to change the size of the triangle and color */
+}
+
+.NavColumn-New-Button-Drop-Down button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-family: Rubik;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 0px;
+  padding-left: 17px;
+}
+
+.NavColumn-New-Button-Drop-Down button:hover {
+  background-color: #00b282;
+}
+
+.NavigationButtonActive {
+  color: white;
+  background-color: transparent;
+  border: none;
+  font-size: 19px;
+  font-weight: 100;
+}
+
+.NavigationButtonInactive {
+  color: rgb(255, 255, 255, 0.5);
+  background-color: transparent;
+  border: none;
+  font-size: 19px;
+  font-weight: 100;
+}
+
+.NavigationButtonInactive:hover {
+  color: white;
+}
+
+.passwordChecksContainer {
+  margin: "0";
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.passwordChecksTitle {
+  color: white;
+  font-family: Rubik;
+  font-size: 14px;
+}
+
+.passwordChecksText {
+  color: white;
+  font-family: Rubik;
+  font-weight: 300;
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+.passwordCheckIndicator {
+  border: 1px;
+  border-style: solid;
+  border-radius: 15px;
+  border-color: white;
+  width: 22px;
+  height: 22px;
+}
+
+.versionText {
+  color: white;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin-right: 2%;
+  margin-bottom: 1%;
+  font-family: Rubik;
+  font-size: 1rem;
+}
+
+.grid-container-3col-1-2-1 {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  /* 3 columns with the middle one taking up the width of the other two combined */
+  gap: 10px;
+  /* gap between grid items */
+}
+
+.grid-container-2col-2-1 {
+  display: grid;
+  grid-template-columns: 3.19fr 2.19fr;
+  /* 2 column with the left one taking the double width of the right one */
+  gap: 10px;
+  /* gap between grid items */
+}
+
+.grid-item {
+  grid-column: 2;
+  /* place the item in the middle column */
+  text-align: center;
+  /* center the content in the middle column */
+}
+
+.full-coulmn {
+  height: 100vh;
+}
+
+.danger-element:hover {
+  background-color: #CC1B1B;
+  border-color: #CC1B1B;
+}
+
+.dark-button:hover {
+  background-color: #37404D;
+}

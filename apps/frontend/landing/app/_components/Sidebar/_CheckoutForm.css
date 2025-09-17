@@ -1,0 +1,213 @@
+.back-button {
+  font-size: 18px;
+  padding: 15px;
+  border-radius: 50px;
+  z-index: 999;
+  margin-right: 10px;
+}
+
+.custom-input {
+  font-family: Rubik;
+  font-size: 16px;
+  color: black;
+  border-radius: 5px;
+  border: none;
+  padding: 12px;
+  margin-top: 5px;
+}
+
+.custom-input-error {
+  font-family: Rubik;
+  font-size: 16px;
+  color: black;
+  border-radius: 5px;
+  border: 1.5px solid #df1b41;
+  padding: 12px;
+  margin-top: 5px;
+}
+
+.form-text {
+  color: white;
+  font: Rubik;
+  font-size: 15px;
+}
+
+.form-text-error {
+  color: #df1b41;
+  font: Rubik;
+  font-size: 14.88px;
+  font-weight: 300;
+}
+
+.continue-button {
+  margin-top: 20px;
+  font-size: 18px;
+  padding: 15px 80px;
+  border-radius: 50px;
+  z-index: 999;
+}
+
+.pay-button {
+  font-size: 18px;
+  padding: 15px 80px;
+  border-radius: 50px;
+  z-index: 999;
+}
+/*
+.move-address-left-anim {
+  animation-name: address-left;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}
+
+.move-address-right-anim {
+  animation-name: address-right;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}
+
+.move-payment-left-anim {
+  animation-name: payment-left;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}
+
+.move-payment-right-anim {
+  animation-name: payment-right;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}*/
+
+.fade-in-anim {
+  animation-name: fade-in;
+  animation-fill-mode: forwards;
+  animation-duration: 0.75s;
+}
+
+.move-form-left-anim {
+  animation-name: move-form-left;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}
+
+.move-form-right-anim {
+  animation-name: move-form-right;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}
+
+.move-form-right-anim-profile{
+  animation-name: move-form-right-plus;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}
+
+.move-form-left-anim-profile{
+  animation-name: move-form-left-plus;
+  animation-fill-mode: forwards;
+  animation-duration: 1s;
+}
+
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes move-form-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-1700px);
+  }
+}
+
+@keyframes move-form-right {
+  0% {
+    transform: translateX(-1700px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes move-form-right-plus {
+  0% {
+    transform: translateX(-1970px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes move-form-left-plus {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-1970px);
+  }
+}
+
+
+/*
+@keyframes address-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-150%);
+  }
+}
+
+@keyframes address-right {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes payment-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-37.5vw);
+  }
+}
+
+@keyframes payment-right {
+  0% {
+    transform: translateX(-37.5vw);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}*/
+
+
+.stripe-form{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1200px;
+}
+
+.address-container {
+ /* position: absolute;*/
+  min-width: 500px;
+  max-width: 500px;
+}
+
+.payment-container {
+  position: relative;
+  /*position: absolute;*/
+
+  min-width: 500px;
+}

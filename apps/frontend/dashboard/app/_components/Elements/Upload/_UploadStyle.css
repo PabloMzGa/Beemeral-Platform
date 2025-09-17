@@ -1,0 +1,129 @@
+.upload-cards-containers{
+    position: absolute;
+    bottom: 3%;
+    right: 1%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px
+}
+
+.upload-info-main-container {
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid #D6D6DA;
+    padding: 15px 20px;
+    width: 502px;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    z-index: 999;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.upload-info-main-container button{
+    background-color: transparent;
+    border: none;
+}
+
+.upload-window-main-container {
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid #D6D6DA;
+    padding: 29px 20px;
+    width: 502px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 999;
+}
+
+.upload-cards-containers h1 {
+    color: #000;
+    font-family: Rubik;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 21px;
+    /* 150% */
+    margin: 0;
+}
+
+.upload-cards-containers h2 {
+    color: red;
+    font-family: Rubik;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+    /* 150% */
+    margin: 0;
+}
+
+.upload-window-main-container-fullscreen {
+    position: fixed;
+    background-color: white;
+    top: 52.8%;
+    left: 56.2%; /*Calculado a Ojímetro*/
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    border: 1px solid #D6D6DA;
+    padding: 29px 20px;
+    width: 82%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 70px;
+    z-index: 999;
+    /*Esto es un apaño para que funcione el padding del dropzone container*/
+}
+
+.upload-window-main-container-fullscreen h1 {
+    color: #000;
+    font-family: Rubik;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 21px;
+    /* 150% */
+    margin: 0;
+}
+
+.dropzone-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    border: 2px dashed #D7DDE3; 
+    
+}
+
+.dropzone-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.dropzone-content p {
+    color: black;
+    font-family: Rubik;
+    font-size: 14px;
+}
+
+.extensions-container {
+    display: flex;
+    gap: 4px;
+}
+
+.extension {
+    border-radius: 3px;
+    font-family: Rubik;
+    color: white;
+    font-size: 12px;
+    padding: 3px 5px
+}

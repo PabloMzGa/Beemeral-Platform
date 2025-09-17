@@ -1,0 +1,201 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model BeemeralUser {
+  id                 String       @id @default(cuid())
+  user               User         @relation(fields: [id], references: [id])
+  tier               Int // 0 = No tier
+  stripeCustomerId   String?      @unique @map("stripe_customer_id")
+  storageUsed        BigInt       @default(0) @map("storage_used")
+  projects           Project[]    @relation("beemeral_user_to_project")
+  createdProjects    Project[]    @relation("creator_to_project")
+  collections        Collection[] @relation("beemeral_user_to_collection")
+  createdCollections Collection[] @relation("creator_to_collection")
+  assets             Asset[]      @relation("beemeral_user_to_asset")
+  uploadedAssets     Asset[]      @relation("uploader_to_asset")
+
+  @@map("beemeral_users")
+}
+
+model Project {
+  id          Int            @id @default(autoincrement())
+  name        String
+  description String
+  creatorId   String         @map("creator_id")
+  creator     BeemeralUser   @relation("creator_to_project", fields: [creatorId], references: [id])
+  users       BeemeralUser[] @relation("beemeral_user_to_project")
+  assets      Asset[]        @relation("project_to_asset")
+
+  @@map("projects")
+}
+
+model Collection {
+  id          Int            @id @default(autoincrement())
+  name        String
+  description String
+  creatorId   String         @map("creator_id")
+  creator     BeemeralUser   @relation("creator_to_collection", fields: [creatorId], references: [id])
+  users       BeemeralUser[] @relation("beemeral_user_to_collection")
+  assets      Asset[]        @relation("collection_to_asset")
+
+  assetType AssetType @map("asset_type")
+
+  @@map("collections")
+}
+
+model Asset {
+  id       String @id
+  name     String
+  fileSize Int    @map("file_size")
+
+  fileExtension String         @map("file_extension")
+  uploadDate    DateTime       @default(now()) @map("upload_date")
+  updatedDate   DateTime       @map("updated_date")
+  uploaderId    String         @map("uploader_id")
+  uploader      BeemeralUser   @relation("uploader_to_asset", fields: [uploaderId], references: [id])
+  projects      Project[]      @relation("project_to_asset")
+  users         BeemeralUser[] @relation("beemeral_user_to_asset")
+  collections   Collection[]   @relation("collection_to_asset")
+
+  assetType AssetType @map("asset_type")
+
+  assetInfo3dId String?       @unique @map("asset_info_3d_id") // This should match the id type of AssetInfo_3D @map("assetInfo3DId")
+  assetInfo3d   AssetInfo_3D? @relation(fields: [assetInfo3dId], references: [id])
+
+  assetInfoImageId String?          @unique @map("asset_info_image_id") // This should match the id type of AssetInfo_Image @map("assetInfoImageId")
+  assetInfoImage   AssetInfo_Image? @relation(fields: [assetInfoImageId], references: [id])
+
+  @@map("assets")
+}
+
+model AssetInfo_3D {
+  id                    String @id
+  triangleDensityValue  Float  @map("triangle_density_value")
+  unoptimizedFacesCount Int    @map("unoptimized_faces_count")
+  doubleVerticesCount   Int    @map("double_vertices_count")
+  vertexDensityValue    Float  @map("vertex_density_value")
+  ngonCount             Int    @map("ngon_count")
+  reversedFacesCount    Int    @map("reversed_faces_count")
+  vertexCount           Int    @map("vertex_count")
+  splitNormalsCount     Int    @map("split_normals_count")
+  uvVertexCount         Int    @map("uv_vertex_count")
+  sizeMagnitude         Float  @map("size_magnitude")
+  triangleCount         Int    @map("triangle_count")
+  faceCount             Int    @map("face_count")
+  asset                 Asset?
+
+  @@map("asset_info_3d")
+}
+
+model AssetInfo_Image {
+  id             String   @id
+  width          Int
+  height         Int
+  channelsCount  Int      @map("channels_count")
+  bitDepth       Int      @map("bit_depth")
+  hasAlpha       Boolean? @map("has_alpha")
+  hasInterlacing Boolean? @map("has_interlacing")
+  isPowerOfTwo   Boolean  @map("is_power_of_two")
+  asset          Asset?
+
+  @@map("asset_info_image")
+}
+
+enum AssetType {
+  DOCUMENT
+  IMAGE
+  THREE_D
+  TEXTURE
+  AUDIO
+  VIDEO
+  PROJECT_FILE
+  LIBRARY
+  SCRIPT
+  SPRITE
+
+  @@map("asset_type")
+}
+
+//////////////AUTH////////////
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model User {
+  id            String        @id @default(cuid())
+  name          String?
+  username      String?       @db.VarChar(30)
+  email         String?       @unique
+  emailVerified DateTime?
+  image         String?
+  role          Role?         @default(NEW_USER)
+  currentProvider Provider?   @map("current_provider")
+  accounts      Account[]
+  sessions      Session[]
+  beemeralUser  BeemeralUser?
+  @@map("users")
+}
+
+enum Role {
+  NEW_USER
+  NEW_USER_WITH_USERNAME
+  DUE_USER
+  ACTIVE_USER
+  GRACE_USER
+  GONE_USER
+
+  @@map("role")
+}
+
+enum Provider {
+  NULL
+  EMAIL
+  GOOGLE
+
+  @@map("provider")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}

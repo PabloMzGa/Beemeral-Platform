@@ -1,0 +1,88 @@
+.main-create-project-container{
+    display: grid;
+    grid-template-columns: 0.4fr 2fr;
+    gap: 0px;
+    
+}
+
+
+.left-column{
+    height: 100vh;
+    background-color: #DADAE2;
+    gap: 0px;
+    padding: 15% 50px;
+}
+
+
+.right-column {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* no space between rows */
+  }
+
+
+.steps-container{
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    background-color: #DADAE2;
+}
+
+.bold{
+    font-weight: bold;
+}
+.steps-container p {
+    font-family: Rubik;
+    font-size: 18px;
+}
+
+.left-column button {
+    color: #c9d1d9;
+    text-align: center;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; /* 153.846% */
+  
+    border-radius: 6px;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    background: #21262d;
+  
+    padding: 6px 20px;
+    margin-top: 50px;
+
+    width: 150px;
+  }
+
+.name-input{
+    width: 100%;
+    padding: 20px 40px;
+    height: fit-content;
+    background-color: #FDFDFD;
+}
+
+input{
+    border: none;
+    font-family: Rubik;
+    font-size: 20px;
+    color: black;
+    font-weight: bold;
+}
+
+.description-input{
+    height: fit-content;
+    padding: 20px 40px;
+    background-color: #FDFDFD;
+}
+
+textarea{
+   border: none;
+    font-family: Rubik;
+    font-size: 18px;
+    color: black;
+    font-weight: bold;
+    resize: none;
+    width: 50%;
+
+}
